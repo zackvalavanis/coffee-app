@@ -1,78 +1,86 @@
-# React + TypeScript + Vite
+# Coffee Application 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
+## Introduction
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- The application will (which will get named later) is a coffee shop simulator application. Essentially, users will be able to place orders on the application, cancel orders, and mock pay for orders. This is a mock application that will be a test case for future developements.  
 
-## React Compiler
+## Who uses this
+- Users of the application include 
+  - Customers
+  - Admins / Barista
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Features V1: 
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+### Barista: 
+- Baristas will see orders by the effective_time
+- Priority Queue based on effective_time
+- Check orders 
+- Fulfill Orders
 
-## Expanding the ESLint configuration
+### Customer: 
+- Order
+- Cancel Order 
+  - Users can cancel until their order is popped off the queue
+- Update Order 
+  - Users can update until their order is popped off the queue
+- Check your order
+- Browse the menu
+- Add to Cart
+- Checkout
+- Users can order without creating an account
+  - Users with accounts get higher priority
+  - Their orders sort by effective time 
+  - Guests 
+    - effective_time = order_time
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+  - Members 
+    - effective_time = order_time - 5 minutes
+  
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Features V2: 
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Barista: 
+- Cancel Orders --> If they ran out of the ingredients
+### Customer: 
+- Cannot Checkout if ingredients are missing 
+- Can't add to cart if ingredients are missing
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 
-```
+## Pages
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Customer Pages
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+#### Home Page 
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+#### Order Status Page 
+- Recieved 
+- In progress
+- Ready 
+- Picked Up
+- Cancelled
 
-```
+#### Menu Page
+
+#### Checkout Page
+
+#### Cart
+
+#### Login Page 
+
+#### Sign up Page
+
+
+
+### Barista Pages
+
+#### Login Page 
+
+#### Order Queue Page 
+
+
+
+## Tech Stack
+- Python backend built with FastAPI
+- React Typescript Frontend using VITE
+
