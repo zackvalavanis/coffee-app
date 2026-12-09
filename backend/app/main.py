@@ -1,0 +1,18 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.config import CORS_ORIGINS
+from app.database import Base, engine
+
+app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["*"], allow_headers=["*"]
+)
+
+Base.metadata.create_all(bind=engine)
+
+
+@app.get("/health")
+async def get_health():
+    return {"state": "OK"}
