@@ -83,6 +83,19 @@
 
 <img width="682" height="567" alt="Screenshot 2026-12-09 at 3 30 53 PM" src="https://github.com/user-attachments/assets/222cf8e9-1ec9-4c75-b816-76c500e7dc56" />
 
+> Table Schema Visualization from https://dbdiagram.io/d
+
+
+## Endpoints
+
+| # | Method | Path | What is Does | Who Uses It |
+|--|--|--|--|--|
+| 1 | GET | /menu-items | Lists everything on the Menu | Customer | 
+| 2 | POST | /orders | Check out: Creates an order plus its order items | Customer | 
+| 3 | PATCH | /orders | Users can edit their existing orders | Customer | 
+| 4 | DELETE | /orders | Users can delete existing orders | Customer | 
+| 5 | GET | /orders | Lists all of a users orders | Customer | 
+
 ## Tech Stack
 - Python backend built with FastAPI
 - React Typescript Frontend using VITE
