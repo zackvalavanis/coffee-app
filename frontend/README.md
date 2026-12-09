@@ -79,6 +79,9 @@
 #### Order Queue Page 
 
 
+## Backend Structure
+
+<img width="682" height="567" alt="Screenshot 2026-12-09 at 3 30 53 PM" src="https://github.com/user-attachments/assets/222cf8e9-1ec9-4c75-b816-76c500e7dc56" />
 
 ## Tech Stack
 - Python backend built with FastAPI
