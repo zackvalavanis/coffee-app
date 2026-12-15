@@ -9,6 +9,7 @@ class UserResponse(BaseModel):
     name: str
     email: EmailStr
     created_at: datetime
+    is_admin: bool
 
     model_config = ConfigDict(from_attributes=True)
 

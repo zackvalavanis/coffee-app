@@ -13,8 +13,6 @@ app.add_middleware(
     CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["*"], allow_headers=["*"]
 )
 
-Base.metadata.create_all(bind=engine)
-
 
 @app.get("/health")
 async def get_health():
