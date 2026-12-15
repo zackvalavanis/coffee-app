@@ -32,3 +32,6 @@ class Order(Base):
     effective_time = Column(DateTime(timezone=True), nullable=False, index=True)
 
     user = relationship("User", back_populates="orders")
+    items = relationship(
+        "OrderItem", back_populates="order", cascade="all, delete-orphan"
+    )
