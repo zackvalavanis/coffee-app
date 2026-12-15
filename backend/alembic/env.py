@@ -6,7 +6,7 @@ from alembic import context
 # access to the values within the .ini file in use.
 from app.config import settings
 from app.database import Base
-from app.models import order, user  # noqa: F401
+from app.models import menu_items, order, user  # noqa: F401
 from sqlalchemy import engine_from_config, pool
 
 config = context.config
