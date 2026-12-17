@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class MenuItemResponse(BaseModel):
@@ -12,3 +12,11 @@ class MenuItemResponse(BaseModel):
     price: Decimal
     image_url: str | None
     is_available: bool
+
+
+class MenuItemCreate(BaseModel):
+    item_name: str
+    image_url: str | None = None
+    stock_quantity: int | None = None
+    is_available: bool = False
+    price: Decimal = Field(ge=0.50)
